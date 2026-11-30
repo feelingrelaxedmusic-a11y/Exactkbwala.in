@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Queries / Support - Help Center | ExactKBWala</title>
+<meta name="description" content="ExactKBWala Help Center - Photo size, signature, tool problem, form reject se related sabhi sawalo ka jawab yaha milega. Your Queries / Support page.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc;color:#1e293b;line-height:1.7;font-size:16px}
+.topbar{background:#0f172a;color:#fff;text-align:center;padding:9px;font-size:13px}
+.topbar b{color:#38bdf8}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e40af 55%,#06b6d4 100%);color:#fff;padding:42px 18px 52px;text-align:center}
+.hero span{background:rgba(255,255,255,.18);padding:6px 14px;border-radius:99px;font-size:12.5px;font-weight:700}
+.hero h1{font-size:32px;margin:15px 0 10px;font-weight:800;line-height:1.15}
+.hero p{opacity:.9;font-size:15.5px;max-width:620px;margin:0 auto}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 90px}
+.searchbox{background:#fff;border-radius:18px;padding:18px;box-shadow:0 10px 26px rgba(0,0,0,.08);margin:-28px 0 16px;position:relative}
+.searchbox input{width:100%;padding:15px 16px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px;outline:none;font-family:inherit}
+.searchbox input:focus{border-color:#2563eb}
+.searchbox p{font-size:13px;color:#64748b;margin-top:8px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips button{border:1px solid #e2e8f0;background:#fff;padding:9px 14px;border-radius:99px;font-size:13.5px;font-weight:700;cursor:pointer}
+.chips button.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,.05);margin:12px 0}
+.card h2{font-size:19px;margin-bottom:4px}
+.card p.sub{color:#64748b;font-size:14px}
+.q{border:1px solid #e2e8f0;border-radius:14px;margin:10px 0;overflow:hidden}
+.q-head{padding:14px 16px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:10px;background:#f8fafc}
+.q-body{display:none;padding:0 16px 16px;font-size:15px;color:#475569}
+.q.open .q-body{display:block}
+.q.open .q-head{background:#eff6ff;color:#1e40af}
+.q-body ul{padding-left:18px;margin-top:8px}
+.q-body li{margin:5px 0}
+.q-body b{color:#0f172a}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.red{background:#fee2e2;color:#991b1b}
+.green{background:#dcfce7;color:#166534}
+.blue{background:#dbeafe;color:#1e40af}
+.yellow{background:#fef9c3;color:#854d0e}
+.steps{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:13px;margin-top:10px;font-size:14.5px}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:13px;margin-top:10px;font-size:14.5px}
+.supportbox{background:#0f172a;color:#fff;border-radius:18px;padding:22px;text-align:center}
+.supportbox a{color:#38bdf8;font-weight:700;text-decoration:none}
+.btn{display:inline-block;background:#fff;color:#0f172a;padding:12px 22px;border-radius:99px;font-weight:800;text-decoration:none;margin-top:14px}
+.footer{text-align:center;color:#64748b;font-size:13.5px;padding:10px}
+.sticky{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px 14px;display:flex;gap:10px;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+.sticky a{flex:1;text-align:center;padding:13px;border-radius:13px;text-decoration:none;font-weight:800}
+.a1{background:#f1f5f9;color:#111}
+.a2{background:#0f172a;color:#fff}
+.hide{display:none!important}
+@media(max-width:600px){.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="topbar">EXACTKBWALA.IN • <b>HELP CENTER</b> • 100% FREE TOOL</div>
+
+<header class="hero">
+<span>💬 YOUR QUERIES / SUPPORT • V3</span>
+<h1>Apna Sawal Dhundho,<br>2 Minute Me Solve Karo!</h1>
+<p>Photo, Signature, Tool ya Form se related koi bhi problem ho - pehle yaha search karo. 95% logo ka jawab yahi mil jata hai.</p>
+</header>
+
+<div class="wrap">
+
+<div class="searchbox">
+<input type="text" id="search" placeholder="🔍 Yaha apna sawal likho... Jaise: photo 20kb, download, reject..." onkeyup="doSearch()">
+<p>Popular: <b>20KB</b> • <b>Signature</b> • <b>Download</b> • <b>Reject</b> • <b>Blur</b></p>
+</div>
+
+<div class="chips" id="chips">
+<button class="active" onclick="filterCat('all',this)">Sabhi</button>
+<button onclick="filterCat('photo',this)">📸 Photo Size</button>
+<button onclick="filterCat('sign',this)">✍️ Signature</button>
+<button onclick="filterCat('tool',this)">🛠️ Tool Problem</button>
+<button onclick="filterCat('form',this)">📄 Form / SSC</button>
+<button onclick="filterCat('privacy',this)">🔒 Privacy</button>
+</div>
+
+<!-- PHOTO -->
+<div class="card" data-cat="photo">
+<h2>📸 Photo Size Se Related Queries</h2>
+<p class="sub">Sabse zyada puche jaane wale sawal</p>
+
+<div class="q" data-text="photo 20kb kaise kare">
+<div class="q-head" onclick="toggleQ(this)">1. Photo 20KB me kaise karu? <span>▼</span></div>
+<div class="q-body"><b>Solution - 3 Step:</b>
+<div class="steps">Step 1: Home page pe <b>Photo Select</b> karo<br>Step 2: Size me <b>20KB</b> select karo<br>Step 3: <b>Download</b> dabao - Ho gaya!</div>
+Agar photo bahut badi hai (5MB+) to pehle usko crop karke try karo.</div>
+</div>
+
+<div class="q" data-text="photo 50kb 100kb 200kb 1mb">
+<div class="q-head" onclick="toggleQ(this)">2. 50KB / 100KB / 200KB / 1MB me kaise karu? <span>▼</span></div>
+<div class="q-body">Same tool me hi sab option hai. Bas photo upload karte time jo size chahiye wo select kar lo. Tool automatically usi size me bana dega. Alag-alag tool ki jarurat nahi hai.</div>
+</div>
+
+<div class="q" data-text="photo blur dhundhli quality kharab">
+<div class="q-head" onclick="toggleQ(this)">3. Photo compress karne ke baad blur / dhundhli kyu ho jati hai? <span class="tag yellow">COMMON</span> <span>▼</span></div>
+<div class="q-body">Ye normal hai. Jab photo 5MB se 20KB hoti hai to quality thodi kam hogi hi.<br><ul><li>Solution: Starting me hi <b>saaf aur achhi roshni wali</b> photo lo.</li><li>White background wali photo use karo.</li><li>Photo ko screenshot mat lo, original photo use karo.</li></ul></div>
+</div>
+
+<div class="q" data-text="photo exact size nahi aa raha 21kb 19kb">
+<div class="q-head" onclick="toggleQ(this)">4. Exact 20KB nahi aa raha, 19KB ya 21KB aa raha hai? <span>▼</span></div>
+<div class="q-body">Ghabrao mat. Most forms me <b>10KB - 50KB</b> ya <b>20KB - 50KB</b> ki range hoti hai. 19KB ya 21KB bhi chal jayega. Agar form me <b>exact 20KB</b> likha hai tab bhi 19-21KB accept ho jata hai.</div>
+</div>
+</div>
+
+<!-- SIGNATURE -->
+<div class="card" data-cat="sign">
+<h2>✍️ Signature Se Related Queries</h2>
+<div class="q" data-text="signature size kaise kam kare">
+<div class="q-head" onclick="toggleQ(this)">5. Signature ka size kaise kam karu? <span>▼</span></div>
+<div class="q-body"><div class="steps">1. White paper pe <b>black pen</b> se sign karo<br>2. Uski saaf photo lo<br>3. Tool me upload karo → <b>10KB - 20KB</b> select karo<br>4. Download karo</div></div>
+</div>
+<div class="q" data-text="signature background white black">
+<div class="q-head" onclick="toggleQ(this)">6. Signature ka background white kaise karu? <span>▼</span></div>
+<div class="q-body">Sign karte time <b>bilkul white paper</b> use karo aur din ki roshni me photo lo. Agar background thoda yellow aa raha hai to photo ko thoda bright karke upload karo.</div>
+</div>
+</div>
+
+<!-- TOOL -->
+<div class="card" data-cat="tool">
+<h2>🛠️ Tool Me Problem - Queries</h2>
+<div class="q" data-text="photo upload nahi ho rahi tool kaam nahi kar raha">
+<div class="q-head" onclick="toggleQ(this)">7. Photo upload nahi ho rahi / Tool kaam nahi kar raha? <span class="tag red">URGENT</span> <span>▼</span></div>
+<div class="q-body"><b>Ye try karo:</b><ul><li>1. Browser band karke dobara kholo - <b>Chrome</b> best hai.</li><li>2. Phone ka internet check karo.</li><li>3. Photo ka format JPG / PNG hona chahiye.</li><li>4. Photo ka size 10MB se kam hona chahiye.</li></ul>Phir bhi na ho to neeche Contact wale button se hame batao.</div>
+</div>
+<div class="q" data-text="download nahi ho rahi photo save">
+<div class="q-head" onclick="toggleQ(this)">8. Photo download nahi ho rahi? <span>▼</span></div>
+<div class="q-body">Download dabane ke baad photo <b>Gallery / Downloads folder</b> me jati hai. Agar notification nahi aaya to Chrome me <b>3 dot → Downloads</b> me check karo. iPhone me <b>Files → Downloads</b> me milegi.</div>
+</div>
+<div class="q" data-text="tool free hai paise lagte hai">
+<div class="q-head" onclick="toggleQ(this)">9. Kya tool free hai? Paise to nahi lagenge? <span class="tag green">FREE</span> <span>▼</span></div>
+<div class="q-body">Haan, 100% Free hai. Koi signup, login, OTP ya payment nahi hai. Jitni baar chahe use karo.</div>
+</div>
+</div>
+
+<!-- FORM -->
+<div class="card" data-cat="form">
+<h2>📄 Form / SSC / Railway Queries</h2>
+<div class="q" data-text="form reject photo ssc railway">
+<div class="q-head" onclick="toggleQ(this)">10. Form me photo reject ho gayi, kya karu? <span>▼</span></div>
+<div class="q-body"><div class="warn"><b>⚠️ Pehle ye check karo:</b><br>1. Size sahi hai? 2. Background white hai? 3. Photo 6 mahine se purani to nahi? 4. Photo me cap / chashma to nahi?</div>90% reject inhi 4 wajah se hota hai. Sahi photo bana ke dobara upload karo. Hamesha <b>official notification</b> check karo.</div>
+</div>
+<div class="q" data-text="passport size photo dimensions pixels">
+<div class="q-head" onclick="toggleQ(this)">11. Passport size photo ka sahi size kya hai? <span>▼</span></div>
+<div class="q-body">Normal Passport Photo: <b>2 inch x 2 inch (51mm x 51mm)</b> hoti hai. Form ke hisab se 20KB - 50KB aur JPG format me honi chahiye. Hamare tool me Passport option se ban jayegi.</div>
+</div>
+</div>
+
+<!-- PRIVACY -->
+<div class="card" data-cat="privacy">
+<h2>🔒 Privacy / Safety Queries</h2>
+<div class="q" data-text="photo save hoti hai server privacy safe">
+<div class="q-head" onclick="toggleQ(this)">12. Kya meri photo save / leak ho jayegi? <span class="tag blue">IMPORTANT</span> <span>▼</span></div>
+<div class="q-body"><b>Nahi, bilkul nahi.</b> Aapki photo sirf aapke mobile ke browser me hi process hoti hai. Hum server pe photo <b>save, dekhte ya share nahi karte.</b> Tool band karte hi photo khatam ho jati hai.</div>
+</div>
+<div class="q" data-text="cyber cafe public computer photo delete">
+<div class="q-head" onclick="toggleQ(this)">13. Cyber Cafe me photo banai hai, safe hai? <span>▼</span></div>
+<div class="q-body">Haan tool safe hai, lekin kaam ke baad <b>Downloads se photo delete</b> kar dena aur browser history clear kar dena. Ye aapki safety ke liye hai.</div>
+</div>
+</div>
+
+<div id="noResult" class="card hide" style="text-align:center">
+<b>😔 Is sawal ka jawab yaha nahi mila?</b><br>
+<p style="color:#64748b;margin:8px 0">Koi baat nahi, hame seedha pucho - hum 24-48 ghante me reply karenge.</p>
+<a href="contact-us.html" style="display:inline-block;background:#0f172a;color:#fff;padding:12px 20px;border-radius:99px;text-decoration:none;font-weight:800;margin-top:6px">📩 Apna Sawal Bhejo →</a>
+</div>
+
+<div class="supportbox">
+<b style="font-size:19px">Abhi Bhi Problem Hai?</b><br>
+<p style="opacity:.85;margin-top:6px">Upar jawab na mile to hame email karo. Hum help karenge.</p>
+<p style="margin-top:10px">📧 <a href="mailto:contact@exactkbwala.in">contact@exactkbwala.in</a></p>
+<a class="btn" href="contact-us.html">Contact Us Page Pe Jao →</a>
+</div>
+
+<p class="footer">© 2026 ExactKBWala.in • Made with ❤️ in India • <a href="terms-and-conditions.html" style="color:#64748b">Terms</a> • <a href="privacy-policy.html" style="color:#64748b">Privacy</a></p>
+
+</div>
+
+<div class="sticky">
+<a class="a1" href="https://exactkbwala.in/">← Home</a>
+<a class="a2" href="https://exactkbwala.in/">📸 Tool Use Karo - FREE →</a>
+</div>
+
+<script>
+function toggleQ(el){
+var p=el.parentElement;
+p.classList.toggle('open');
+}
+function filterCat(cat,btn){
+document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.card[data-cat]').forEach(c=>{
+if(cat==='all' || c.dataset.cat===cat){c.classList.remove('hide')}else{c.classList.add('hide')}
+});
+document.getElementById('noResult').classList.add('hide');
+document.getElementById('search').value='';
+}
+function doSearch(){
+var v=document.getElementById('search').value.toLowerCase().trim();
+var found=false;
+document.querySelectorAll('.card[data-cat]').forEach(c=>c.classList.remove('hide'));
+document.querySelectorAll('.q').forEach(q=>{
+var t=q.getAttribute('data-text');
+if(v==='' || t.includes(v) || q.innerText.toLowerCase().includes(v)){
+q.classList.remove('hide'); found=true;
+if(v!==''){q.classList.add('open')}
+}else{q.classList.add('hide')}
+});
+document.getElementById('noResult').classList.toggle('hide', found || v==='');
+if(v!==''){
+document.querySelectorAll('.card[data-cat]').forEach(c=>{
+var vis=c.querySelector('.q:not(.hide)');
+if(!vis){c.classList.add('hide')}
+});
+}
+}
+</script>
+</body>
+</html>
