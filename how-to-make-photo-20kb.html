@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo Ko 20KB Kaise Banaye? 5 Aasaan Tarike [2026 Guide]</title>
+<meta name="description" content="Photo ko 20KB kaise banaye? Bina quality kharab kiye mobile se photo 20KB me compress kare. Step by step guide, calculator aur 5 tarike.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#fff7ed;color:#1f2937;line-height:1.8;padding:15px}
+.container{max-width:800px;margin:auto}
+.header{background:linear-gradient(135deg,#ff6b35,#f97316,#eab308);color:#fff;padding:28px 20px;border-radius:18px;text-align:center}
+.header h1{font-size:28px;line-height:1.3}
+.header p{margin-top:10px;opacity:.95}
+.badge{display:inline-block;background:#fff;color:#ea580c;padding:5px 14px;border-radius:20px;font-weight:700;font-size:13px;margin-top:12px}
+h2{color:#fff;background:linear-gradient(90deg,#2563eb,#9333ea);padding:12px 16px;border-radius:12px;margin:28px 0 14px;font-size:22px}
+h3{color:#dc2626;margin:18px 0 8px;font-size:19px}
+p{margin:10px 0;font-size:16.5px}
+img{width:100%;border-radius:14px;margin:14px 0;border:3px solid #fde68a}
+.box{background:#ecfdf5;border-left:6px solid #10b981;padding:16px;border-radius:12px;margin:16px 0}
+.warn{background:#fef3c7;border-left:6px solid #f59e0b;padding:16px;border-radius:12px;margin:16px 0}
+.calc{background:#eff6ff;border:2px dashed #2563eb;padding:20px;border-radius:16px;text-align:center;margin:20px 0}
+.calc input{padding:12px;width:90%;max-width:300px;border:2px solid #2563eb;border-radius:10px;font-size:16px;margin:8px 0;text-align:center}
+.calc button{background:#2563eb;color:#fff;border:none;padding:12px 24px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer}
+.calc button:hover{background:#1d4ed8}
+#result{font-size:18px;font-weight:700;color:#dc2626;margin-top:12px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th{background:#7c3aed;color:#fff;padding:10px}
+td{border:1px solid #ddd;padding:10px;text-align:center}
+tr:nth-child(even){background:#fdf4ff}
+ul{margin-left:20px}
+li{margin:7px 0}
+.summary{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:2px solid #10b981;padding:20px;border-radius:16px}
+.faq{background:#fff;border:1px solid #e5e7eb;padding:16px;border-radius:12px;margin:10px 0}
+.btn{display:inline-block;background:#16a34a;color:#fff;padding:14px 26px;border-radius:30px;text-decoration:none;font-weight:800;margin:10px 5px}
+.btn2{background:#db2777}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<h1>📸 Photo Ko 20KB Kaise Banaye?</h1>
+<p>Bina Quality Kharab Kiye - Mobile Se 2 Minute Me</p>
+<span class="badge">⭐ 100% Free • No App • No Watermark</span>
+</div>
+
+<p>Form bharte time sabse badi problem kya hoti hai? <b>Photo 20KB se zyada hai, upload nahi ho raha!</b> SSC, UPSC, Railway, Bank, School Admission - har jagah photo 10KB se 20KB ke beech me mangte hai. Aur hamara mobile photo hota hai 2MB - 5MB ka.</p>
+<p>Is article me main tujhe <b>5 aasaan tarike</b> bataunga jisse tu koi bhi photo <b>20KB</b> me kar sakta hai, bina uske chehre ke kharab hue. Aur neeche <b>Calculator</b> bhi diya hai.</p>
+
+<img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=80" alt="Photo compress kaise kare">
+
+<h2>🔍 1. Photo 20KB Ka Matlab Kya Hota Hai?</h2>
+<p>KB matlab <b>Kilobyte</b>. Ye photo ka size hota hai, uski lambai-chaudai nahi. Ek photo ka size 3 cheezon par depend karta hai:</p>
+<ul>
+<li><b>1. Dimensions:</b> Photo kitna bada hai - jaise 4000 x 3000 pixel</li>
+<li><b>2. Format:</b> JPG, PNG ya WEBP - JPG sabse halka hota hai</li>
+<li><b>3. Quality:</b> 100% quality = bada size, 60% quality = chhota size</li>
+</ul>
+<div class="box"><b>✅ Simple Rule:</b> Sarkari form ke liye photo ka size <b>200 x 230 pixel</b> aur <b>20KB</b> se kam hona chahiye. Passport size photo ke liye ye perfect hai.</div>
+
+<img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80" alt="Passport size photo">
+
+<h2>🧮 2. 20KB Calculator - Kitna Compress Karna Hai?</h2>
+<p>Neeche apne photo ka asli size daal, calculator khud bata dega kitna % compress karna hai.</p>
+
+<div class="calc">
+<h3 style="color:#2563eb">📊 Photo Size Calculator</h3>
+<p>Apne Photo Ka Size (KB me) Likho:</p>
+<input type="number" id="orig" placeholder="Jaise - 2500">
+<br>
+<button onclick="calc()">Calculate Karo</button>
+<p id="result"></p>
+<p style="font-size:13px;color:#666">Target Size = 20 KB (Fixed)</p>
+</div>
+
+<script>
+function calc(){
+let o=document.getElementById('orig').value;
+if(!o){document.getElementById('result').innerHTML="Pehle size likho bhai!";return;}
+let per=((o-20)/o*100).toFixed(1);
+let times=(o/20).toFixed(1);
+document.getElementById('result').innerHTML="Tujhe "+per+"% Compress Karna Hai!<br>Matlab Photo Ko "+times+" Guna Chhota Karna Hai.";
+}
+</script>
+
+<div class="warn"><b>Example Samjho:</b><br> Agar teri photo 2000KB (2MB) ki hai, to tujhe 99% compress karna hai. Ghabrana mat, ye normal hai. Dimensions chhote karne se ye aasani se ho jata hai.</div>
+
+<table>
+<tr><th>Photo Ka Size</th><th>Kitna Compress Kare?</th><th>Time Lagega</th></tr>
+<tr><td>500 KB</td><td>96% Kam Karo</td><td>30 Second</td></tr>
+<tr><td>1000 KB (1MB)</td><td>98% Kam Karo</td><td>1 Minute</td></tr>
+<tr><td>2000 KB (2MB)</td><td>99% Kam Karo</td><td>1 Minute</td></tr>
+<tr><td>5000 KB (5MB)</td><td>99.6% Kam Karo</td><td>2 Minute</td></tr>
+</table>
+
+<img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80" alt="Mobile se photo compress">
+
+<h2>📱 3. Tarika 1 - Online Tool Se (Sabse Best)</h2>
+<p>Ye sabse aasaan aur safe tarika hai. Koi app install nahi karni.</p>
+<h3>Steps:</h3>
+<ul>
+<li><b>Step 1:</b> ExactKBWala.in pe <b>Compress Photo To 20KB</b> tool kholo</li>
+<li><b>Step 2:</b> Apni photo select karo</li>
+<li><b>Step 3:</b> 20KB select karo aur Compress dabao</li>
+<li><b>Step 4:</b> Download kar lo, ho gaya!</li>
+</ul>
+<p><b>Fayda:</b> Quality achhi rehti hai, photo server pe save nahi hoti, 100% private hai. Form ke liye ye best hai.</p>
+
+<h2>🖼️ 4. Tarika 2 - WhatsApp Se (Jugaad)</h2>
+<p>Agar jaldi hai to WhatsApp se bhi photo chhota kar sakte ho.</p>
+<ul>
+<li>Apni photo kisi ko WhatsApp pe bhejo (Document mat bhejna, normal photo bhejna)</li>
+<li>WhatsApp usko automatic 100-200KB ka kar dega</li>
+<li>Fir us photo ko wapas download karke dobara tool se 20KB karo</li>
+</ul>
+<div class="warn"><b>⚠️ Dhyan Rahe:</b> WhatsApp se photo ki quality thodi kharab ho jati hai. Isliye exam form ke liye pehle wala tool wala tarika hi use karo.</div>
+
+<img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80" alt="Online photo compress tool">
+
+<h2>💻 5. Tarika 3 - Paint / PhotoShop Se (Computer Wale)</h2>
+<p>Computer hai to Paint se bhi ho jayega:</p>
+<ul>
+<li>Photo pe Right Click > Open With > Paint</li>
+<li>Resize pe click karo > Pixel me 200 x 230 likho</li>
+<li>Save As > JPG select karo</li>
+<li>Check karo, 18-22KB aa jayega</li>
+</ul>
+<p>Agar 20KB se zyada aaye to Quality thodi aur kam karke dobara save karo.</p>
+
+<h2>📷 6. Tarika 4 - Mobile Gallery Se</h2>
+<p>Kuch mobile me Gallery me hi Resize ka option hota hai. Photo kholo > Edit > Resize > 200 x 230 kar do. Lekin har mobile me ye nahi hota, isliye Online Tool sabse reliable hai.</p>
+
+<h2>⚡ 7. Tarika 5 - Screenshot Trick</h2>
+<p>Ye ek desi jugaad hai. Photo ko mobile me full screen kholo, screenshot lo, fir us screenshot ko crop kar lo. Screenshot hamesha 200-400KB ka hota hai, fir usko 20KB karna bahut aasaan ho jata hai.</p>
+
+<img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800&q=80" alt="Photo resize tips">
+
+<h2>❌ 8. Log Ye 3 Galtiyaan Karte Hai</h2>
+<p><b>Galti 1:</b> PNG format me photo rakhte hai. PNG hamesha bada hota hai. Hamesha <b>JPG</b> use karo.<br>
+<b>Galti 2:</b> Photo ko bahut zyada compress kar dete hai, chehra dhundhla ho jata hai. 20KB ke liye 60-70% quality perfect hai.<br>
+<b>Galti 3:</b> Galat size ka photo upload kar dete hai. Passport photo ka sahi size <b>2 x 2 inch</b> ya <b>200 x 230 pixel</b> hota hai.</p>
+
+<h2>❓ FAQ - Log Poochte Hai</h2>
+<div class="faq"><b>Q. Kya photo 20KB karne se quality kharab hogi?</b><br>A. Nahi, agar sahi tool use karo to chehra bilkul saaf dikhega. Form ke liye banaya gaya photo isi size ka hota hai.</div>
+<div class="faq"><b>Q. 20KB se 19KB kaise karu?</b><br>A. Tool me 19KB select karke dobara compress kar do, ya Quality 5% aur kam kar do.</div>
+<div class="faq"><b>Q. Kya ye free hai?</b><br>A. Haa, 100% free hai, koi watermark nahi lagega.</div>
+
+<div class="summary">
+<h2 style="background:none;color:#065f46;padding:0;margin:0 0 10px">✅ Summary - Yaad Rakhne Wali Baatein</h2>
+<ul>
+<li>Form ke liye photo hamesha <b>JPG + 200 x 230 Pixel + 20KB</b> me rakho</li>
+<li>Sabse best tarika = <b>Online Tool</b> se compress karna</li>
+<li>WhatsApp trick sirf emergency me use karo</li>
+<li>Photo ko 60-70% quality par rakho, chehra saaf rahega</li>
+<li>Upload karne se pehle ek baar size check zaroor karo</li>
+</ul>
+<div style="text-align:center;margin-top:16px">
+<a class="btn" href="/compress-photo-to-20kb.html">🚀 Abhi Photo 20KB Karo</a>
+<a class="btn btn2" href="/">🏠 Home Jao</a>
+</div>
+</div>
+
+<p style="text-align:center;color:#888;font-size:13px;margin-top:20px">© 2026 ExactKBWala.in - Photo Ko 20KB Karne Ka Sabse Aasaan Tarika</p>
+</div>
+</body>
+                              </html>
