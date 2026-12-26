@@ -207,7 +207,61 @@
                     </div>
 
                     <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-2 leading-tight">
-                        <span class="gradient-text-flag drop-shadow-lg uppercase tracking-wider">ALL IN ONE GOVERNMENT TOOL</span>
+                        <span class="gradient-text-flag drop-shadow-lg uppercase tracking-wider"><h1 class="exam-title">
+  <span class="line orange" data-text="ALL IN ONE"></span>
+  <span class="line white" data-text="EXAM PHOTO"></span>
+  <span class="line green" data-text="TOOL"></span>
+</h1>
+
+<style>
+.exam-title{
+  font-family: Arial, sans-serif;
+  font-size: clamp(38px, 11vw, 64px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 1px;
+  margin: 10px 0;
+}
+.exam-title .line{
+  display: block;
+  min-height: 1.08em;
+}
+.exam-title .orange{ color:#FF9933; }
+.exam-title .white{ color:#FFFFFF; text-shadow:0 2px 8px rgba(0,0,0,.45); }
+.exam-title .green{ color:#138808; }
+.exam-title .cursor::after{
+  content:"|";
+  margin-left:2px;
+  animation: blink .7s infinite;
+}
+@keyframes blink{ 50%{ opacity:0; } }
+</style>
+
+<script>
+(function(){
+  const lines = document.querySelectorAll('.exam-title .line');
+  let lineNo = 0;
+
+  function typeLine(){
+    if(lineNo >= lines.length) return;
+    const el = lines[lineNo];
+    const text = el.dataset.text;
+    let i = 0;
+    el.classList.add('cursor');
+
+    const timer = setInterval(function(){
+      el.textContent = text.slice(0, ++i);
+      if(i >= text.length){
+        clearInterval(timer);
+        el.classList.remove('cursor');
+        lineNo++;
+        setTimeout(typeLine, 250);
+      }
+    }, 90);
+  }
+  typeLine();
+})();
+</script></span>
                     </h1>
 
                     <!-- COLORFUL STYLED TEXT ADDED AS REQUESTED -->
