@@ -206,64 +206,64 @@
 <div class="scroll-pop">👇 Scroll Down for Compress Image</div>
                     </div>
 
-                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-2 leading-tight">
-                        <span class="gradient-text-flag drop-shadow-lg uppercase tracking-wider"><h1 class="exam-title">
-  <span class="line orange" data-text="ALL IN ONE"></span>
-  <span class="line white" data-text="EXAM PHOTO"></span>
-  <span class="line green" data-text="TOOL"></span>
-</h1>
+                    <div id="ekb-title">
+  <div class="ekb-line" data-text="ALL IN ONE"></div>
+  <div class="ekb-line" data-text="EXAM PHOTO"></div>
+  <div class="ekb-line" data-text="TOOL"></div>
+</div>
 
 <style>
-.exam-title{
-  font-family: Arial, sans-serif;
-  font-size: clamp(38px, 11vw, 64px);
-  font-weight: 900;
-  line-height: 1.08;
-  letter-spacing: 1px;
-  margin: 10px 0;
+#ekb-title{
+  font-family: Arial, sans-serif !important;
+  font-size: clamp(40px, 12vw, 66px) !important;
+  font-weight: 900 !important;
+  line-height: 1.1 !important;
+  letter-spacing: 1px !important;
+  text-align: center !important;
+  margin: 18px 0 !important;
+  animation: ekbColor 3s infinite !important;
 }
-.exam-title .line{
-  display: block;
-  min-height: 1.08em;
+#ekb-title .ekb-line{
+  display: block !important;
+  min-height: 1.1em !important;
+  color: inherit !important;
+  opacity: 1 !important;
+  filter: none !important;
+  text-shadow: 0 2px 10px rgba(0,0,0,.5) !important;
+  animation: none !important;
+  transform: none !important;
 }
-.exam-title .orange{ color:#FF9933; }
-.exam-title .white{ color:#FFFFFF; text-shadow:0 2px 8px rgba(0,0,0,.45); }
-.exam-title .green{ color:#138808; }
-.exam-title .cursor::after{
-  content:"|";
-  margin-left:2px;
-  animation: blink .7s infinite;
+@keyframes ekbColor{
+  0%, 33%   { color: #FF9933; }
+  34%, 66%  { color: #FFFFFF; }
+  67%, 100% { color: #22C55E; }
 }
-@keyframes blink{ 50%{ opacity:0; } }
 </style>
 
 <script>
 (function(){
-  const lines = document.querySelectorAll('.exam-title .line');
-  let lineNo = 0;
+  var lines = document.querySelectorAll('#ekb-title .ekb-line');
+  var lineNo = 0;
 
   function typeLine(){
     if(lineNo >= lines.length) return;
-    const el = lines[lineNo];
-    const text = el.dataset.text;
-    let i = 0;
-    el.classList.add('cursor');
+    var el = lines[lineNo];
+    var text = el.getAttribute('data-text');
+    var i = 0;
 
-    const timer = setInterval(function(){
-      el.textContent = text.slice(0, ++i);
+    var timer = setInterval(function(){
+      i++;
+      el.textContent = text.substring(0, i);
       if(i >= text.length){
         clearInterval(timer);
-        el.classList.remove('cursor');
         lineNo++;
-        setTimeout(typeLine, 250);
+        setTimeout(typeLine, 300);
       }
     }, 90);
   }
   typeLine();
 })();
-</script></span>
-                    </h1>
-
+</script>
                     <!-- COLORFUL STYLED TEXT ADDED AS REQUESTED -->
                     <div class="my-3 py-1">
                         <span class="text-xl sm:text-3xl md:text-4xl font-black gradient-text-rainbow drop-shadow-lg tracking-wide uppercase">
