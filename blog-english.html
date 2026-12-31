@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExactKBWala Blog | Image Compressor Guides, Tips and Answers</title>
+<meta name="description" content="Learn how to compress images online for free, reduce MB to KB, make photos lighter for WhatsApp, email and websites without losing quality. Simple English guides by ExactKBWala.">
+<style>
+*{box-sizing:border-box;font-family:Verdana,Arial,sans-serif}
+body{margin:0;background:#eef4fb;color:#1c2733;line-height:1.9;font-size:16px}
+.topbar{background:#0b3c6c;color:#fff;display:flex;align-items:center;gap:14px;padding:14px 16px;position:sticky;top:0;z-index:20;box-shadow:0 3px 12px #0004}
+#menuBtn{background:#ffb300;color:#102a43;border:0;width:48px;height:44px;border-radius:10px;font-size:24px;font-weight:bold;cursor:pointer;flex:0 0 auto}
+.brand{font-size:22px;font-weight:bold;letter-spacing:.5px}
+.brand small{display:block;font-size:12px;font-weight:normal;color:#cfe3f7}
+#drawer{position:fixed;left:-320px;top:0;width:300px;max-width:85vw;height:100%;background:#fff;z-index:30;transition:.3s;overflow:auto;box-shadow:4px 0 18px #0005;padding:18px}
+#drawer.open{left:0}
+#drawer h3{margin-top:0;color:#0b3c6c}
+#drawer a{display:block;padding:11px 8px;border-bottom:1px solid #e3ebf5;color:#1c2733;text-decoration:none;font-weight:bold;cursor:pointer;font-size:14px}
+#overlay{display:none;position:fixed;inset:0;background:#0008;z-index:25}
+.hero{background:linear-gradient(120deg,#0b3c6c,#0077b6,#00b4d8);color:#fff;text-align:center;padding:34px 18px}
+.hero h1{margin:0;font-size:32px}
+.hero p{max-width:760px;margin:10px auto 0}
+.wrap{max-width:900px;margin:20px auto;padding:0 14px}
+.card{background:#fff;border-radius:6px;padding:26px;box-shadow:0 2px 10px #0b3c6c22;border-top:6px solid #ffb300}
+h2{color:#0b3c6c;font-size:28px;line-height:1.4}
+h3{color:#0077b6;font-size:21px;margin-top:28px}
+img.heroImg{width:100%;border-radius:6px}
+.tip{background:#e6f4ea;border-left:6px solid #2e7d32;padding:15px;margin:16px 0;border-radius:4px}
+.alert{background:#fdecea;border-left:6px solid #c62828;padding:15px;margin:16px 0;border-radius:4px}
+.fact{background:#e3f2fd;border-left:6px solid #0077b6;padding:15px;margin:16px 0;border-radius:4px}
+details{background:#eef4fb;padding:13px;margin:9px 0;border-radius:6px;border:1px solid #d6e4f2}
+summary{font-weight:bold;cursor:pointer;color:#0b3c6c}
+footer{background:#102a43;color:#dbe9f6;text-align:center;padding:28px 16px;margin-top:24px}
+footer a{color:#ffb300;margin:8px;display:inline-block;cursor:pointer;font-weight:bold}
+body.dark{background:#10161d;color:#e6edf3}
+body.dark .card{background:#1a232e;color:#e6edf3}
+body.dark h2{color:#7cc4ff}
+body.dark h3{color:#4db8e8}
+body.dark #drawer{background:#1a232e}
+body.dark #drawer a{color:#e6edf3;border-bottom:1px solid #2c3a48}
+body.dark details{background:#222f3d;border-color:#2c3a48}
+body.dark summary{color:#7cc4ff}
+body.dark .tip{background:#17301f}
+body.dark .alert{background:#3a1d1d}
+body.dark .fact{background:#16324a}
+#themeBtn{position:fixed;right:16px;bottom:16px;z-index:40;background:#102a43;color:#fff;border:2px solid #fff;padding:12px 18px;border-radius:30px;font-weight:bold;cursor:pointer;box-shadow:0 4px 14px #0006}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<button id="menuBtn" onclick="toggleMenu()">☰</button>
+<div class="brand">ExactKBWala Blog<small>Image Compressor Guides in Simple English</small></div>
+</div>
+
+<div id="overlay" onclick="toggleMenu()"></div>
+<nav id="drawer">
+<h3>📚 All 15 Guides</h3>
+<div id="menuList"></div>
+</nav>
+
+<div class="hero">
+<h1>Make Every Image Light, Fast and Clear</h1>
+<p>ExactKBWala is a free image compressor. This blog explains, in simple English, how image compression works and how to use it for forms, WhatsApp, email and websites.</p>
+</div>
+
+<div class="wrap"><div class="card" id="article"></div></div>
+
+<footer>
+<div id="links"></div>
+<p>© 2026 ExactKBWala | Image Compressor Blog</p>
+</footer>
+
+<button id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+
+<script>
+function toggleMenu(){
+document.getElementById('drawer').classList.toggle('open');
+let o=document.getElementById('overlay');
+o.style.display=o.style.display=='block'?'none':'block';
+}
+function toggleTheme(){
+let dark=document.body.classList.toggle('dark');
+document.getElementById('themeBtn').textContent=dark?'☀️ Light Mode':'🌙 Dark Mode';
+localStorage.setItem('exactkbEnglishTheme',dark?'dark':'light');
+}
+if(localStorage.getItem('exactkbEnglishTheme')=='dark'){
+document.body.classList.add('dark');
+document.getElementById('themeBtn').textContent='☀️ Light Mode';
+}
+
+const TITLES=[
+"How to Compress an Image Online for Free?",
+"How to Reduce Image Size From MB to KB?",
+"How to Compress a Photo for WhatsApp?",
+"How to Compress Images for a Website?",
+"Why Do Big Images Make a Website Slow?",
+"How to Compress an Image Without Losing Quality?",
+"What Happens When You Compress an Image?",
+"How Much Should You Compress a Photo?",
+"How to Make an Image Lighter for Email?",
+"How to Compress a Screenshot?",
+"Why Is Your Phone Photo So Heavy?",
+"How to Compress Images for Instagram and Facebook?",
+"Lossy vs Lossless Compression: What Is the Difference?",
+"How to Check If an Image Is Too Big?",
+"Best Image Size for Fast Loading Pages"
+];
+const ARTICLES=[];
+
+const HOME=`
+<h2>Welcome to the ExactKBWala Image Compressor Blog</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?w=900" alt="Image compressor blog">
+<p><b>Introduction:</b> Almost every photo taken on a phone today is heavy. One single picture can be <b>3MB, 5MB or even 8MB</b>. That is fine for saving memories, but it becomes a problem the moment you try to upload that photo somewhere. A job form asks for <b>50KB</b>. An email refuses to send. A website opens slowly. WhatsApp reduces your photo and makes it blurry. In every case, the problem is the same: <b>the image is too heavy</b>.</p>
+<p><b>ExactKBWala</b> was built to solve exactly this one problem. It is a free <b>image compressor</b> that makes your photo lighter, to the exact size you need, while keeping the face and details clear. This blog exists to explain everything around that tool in <b>simple English</b>, so you never feel stuck again.</p>
+<div class="tip"><b>Start here:</b> Tap the <b>menu button in the top left corner</b>. You will find <b>15 complete guides</b> about image compression. Open any guide and it will load right here on this page.</div>
+<h3>Who is this blog for?</h3>
+<p>This blog is for students filling online forms, job seekers uploading photos, shop owners sending product pictures, bloggers running websites, and anyone who sends photos on WhatsApp or email. If a heavy image has ever stopped your work, one of these guides is written for you. No technical words, no confusion, only clear steps that anyone can follow on a mobile phone.</p>
+<h3>What will you learn here?</h3>
+<p>You will learn how to compress an image <b>for free</b>, how to bring a photo down from <b>MB to KB</b>, how to keep quality high while making size small, why big images slow down websites, and how much compression is actually safe. Every guide ends with a short <b>summary</b> and <b>10 frequently asked questions</b>, so your doubts are cleared in the same place.</p>
+<div class="fact"><b>Good to know:</b> Compressing an image does not mean spoiling it. Done correctly, a photo can become <b>50 times lighter</b> and still look almost the same on a phone screen.</div>
+<h3>Why does image size matter so much?</h3>
+<p>Every website, form and app has a limit. Forms keep small limits so that lakhs of people can apply at the same time. Email keeps limits so that messages travel fast. Websites need light images so that pages open quickly on slow internet. When your image crosses the limit, the system simply refuses it. That is why knowing how to compress an image is now a basic skill, just like knowing how to send a message.</p>
+<div class="tip"><b>Summary:</b> ExactKBWala makes your images light, and this blog teaches you how and why. Open the left menu, pick your question, and read the full guide.</div>
+`;
+
+ARTICLES[0]=`
+<h2>How to Compress an Image Online for Free?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=900" alt="Compress an image online for free">
+<p><b>Introduction:</b> You have a photo, and you need it smaller. Maybe a form is asking for <b>50KB</b>, or an email is refusing your picture, or a website is loading slowly because of heavy images. The good news is that you do not need to install any app or pay any money. You can compress an image <b>online, for free</b>, directly from your mobile browser. This guide explains the full process in simple steps.</p>
+<h3>What does compressing an image mean?</h3>
+<p>Compressing an image means <b>making its file size smaller</b> while keeping it looking clear. A phone photo may be 5MB, which is about 5000KB. After compression, the same photo can become 50KB, 100KB or any size you choose. The photo still shows the same face, the same colours and the same scene. Only the extra weight is removed.</p>
+<h3>Why do people compress images?</h3>
+<p>The most common reason is <b>online forms</b>, where photo size limits are strict. The second reason is <b>email</b>, where heavy attachments fail to send. The third reason is <b>websites and blogs</b>, where light images open fast and visitors stay longer. People also compress images before sending them on WhatsApp, so the photo reaches quickly and does not eat up mobile data.</p>
+<div class="fact"><b>Good to know:</b> A free online compressor works in your browser, so there is nothing to install and nothing to update.</div>
+<h3>Step by step: compress your image for free</h3>
+<p><b>Step 1:</b> Open the ExactKBWala image compressor on your phone or computer. <b>Step 2:</b> Choose the photo you want to make lighter. <b>Step 3:</b> Select the size you need, for example <b>50KB</b> for a form or <b>200KB</b> for a website. <b>Step 4:</b> Press the compress button and wait a few seconds. <b>Step 5:</b> Download your new light image and check that it looks clear. That is all. The full work takes less than one minute.</p>
+<h3>How to keep the quality good?</h3>
+<p>Always start with a <b>clear original photo</b>. A blurry photo will stay blurry after compression. Do not compress more than needed: if the limit is 100KB, do not crush the photo to 10KB. Compress <b>once, directly from the original</b>, instead of compressing the same photo again and again. These three habits keep your image sharp and clean.</p>
+<div class="alert"><b>Be careful:</b> Some websites ask you to sign up or pay after one image. A truly free compressor lets you work without any account.</div>
+<h3>Is online compression safe?</h3>
+<p>Your photo is personal, so this question matters. With ExactKBWala, compression happens in a way that respects your privacy, and you should always use tools you trust. Never upload sensitive documents to unknown websites. For normal photos, form pictures and product images, a trusted free compressor is completely fine.</p>
+<div class="tip"><b>Summary:</b> Choose your photo, select the size, compress and download. Free online compression is fast, simple and safe when done correctly. ExactKBWala does this in seconds, right from your mobile.</div>
+`;
+
+ARTICLES[1]=`
+<h2>How to Reduce Image Size From MB to KB?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=900" alt="Reduce image size from MB to KB">
+<p><b>Introduction:</b> Your photo shows a size like <b>4.2MB</b>, but the form is asking for <b>50KB</b>. At first this looks impossible. How can such a big photo become so small and still look clear? The truth is, this is done every day by lakhs of students and job seekers. This guide explains what MB and KB really mean and how to bring a photo down from MB to KB safely.</p>
+<h3>First understand MB and KB</h3>
+<p>File size is measured in <b>KB (kilobytes)</b> and <b>MB (megabytes)</b>. Roughly, <b>1MB is equal to 1000KB</b>. So a 4MB photo is about 4000KB. When a form asks for 50KB, it is asking for a photo about <b>80 times lighter</b> than your original. That sounds extreme, but a phone photo contains far more detail than a small form photo actually needs.</p>
+<h3>Why is your photo in MB?</h3>
+<p>Modern phone cameras are very powerful. They capture huge pictures with millions of tiny dots so that you can zoom in and print large photos. That power makes every picture heavy. For a form, a profile or a website, you do not need that much detail. You only need the face or subject to look clear at a small size. Compression removes the extra detail your eyes will never miss.</p>
+<div class="fact"><b>Good to know:</b> On a mobile screen, a well-compressed 100KB photo and the original 4MB photo often look almost identical.</div>
+<h3>Step by step: MB to KB</h3>
+<p><b>Step 1:</b> Pick a clear original photo. <b>Step 2:</b> If the photo shows too much background, crop it so the subject looks bigger. <b>Step 3:</b> Open ExactKBWala and choose the photo. <b>Step 4:</b> Select your target size, such as <b>20KB, 50KB or 100KB</b>. <b>Step 5:</b> Compress and download. <b>Step 6:</b> Open the new photo and confirm the face or text is still clear before uploading it anywhere.</p>
+<h3>How small is too small?</h3>
+<p>There is a limit. A photo compressed to <b>5KB</b> will look broken and blurry. Faces become unclear and text becomes unreadable. So always match the size that is asked. If the form allows 50KB, use close to 50KB. If a website allows 200KB, use close to 200KB. Using the full allowed size gives you the best quality.</p>
+<div class="alert"><b>Be careful:</b> Never take a screenshot of a photo to make it smaller. Screenshots destroy quality and the result looks dull and blurry.</div>
+<h3>Common mistakes</h3>
+<p>The biggest mistake is compressing the same photo many times, step by step. Quality falls with every round. Another mistake is starting from a photo that someone sent you on WhatsApp, which is already compressed and weak. Always keep your <b>original photo safe</b> and make every small copy directly from it.</p>
+<div class="tip"><b>Summary:</b> 1MB is about 1000KB, and compression removes extra detail your screen does not need. Choose the exact KB size, compress once from the original, and your MB photo becomes a clear KB photo in seconds.</div>
+`;
+
+ARTICLES[2]=`
+<h2>How to Compress a Photo for WhatsApp?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=900" alt="Compress a photo for WhatsApp">
+<p><b>Introduction:</b> You send a beautiful photo on WhatsApp, and when your friend opens it, the photo looks <b>dull and blurry</b>. This happens to almost everyone. WhatsApp automatically compresses heavy photos to save data, and its compression is often too strong. The smart solution is to <b>compress the photo yourself first</b>, in a controlled way, so WhatsApp does not spoil it. This guide explains how.</p>
+<h3>Why does WhatsApp spoil photo quality?</h3>
+<p>WhatsApp is used by crores of people, and heavy photos would make the app slow and costly for everyone. So when you send a 5MB photo, WhatsApp shrinks it heavily before delivering. Faces lose sharpness, colours fade and small text becomes unreadable. The heavier your original photo, the harder WhatsApp crushes it.</p>
+<h3>How does compressing first help?</h3>
+<p>When you compress the photo yourself to a sensible size, like <b>200KB to 500KB</b>, you control the quality. The photo is already light, so WhatsApp changes it very little. The result your friend sees is much clearer than a photo that WhatsApp crushed on its own. You also save your own mobile data and the photo sends faster, even on slow internet.</p>
+<div class="tip"><b>Smart tip:</b> For normal sharing, <b>300KB</b> is a sweet spot. The photo looks clear on a phone and still sends quickly.</div>
+<h3>Step by step: prepare a photo for WhatsApp</h3>
+<p><b>Step 1:</b> Choose the clear original photo. <b>Step 2:</b> Open ExactKBWala and select the photo. <b>Step 3:</b> Choose a size around <b>200KB to 500KB</b>, depending on how important the photo is. <b>Step 4:</b> Compress and download the light photo. <b>Step 5:</b> Send this light photo on WhatsApp. Compare it once with a directly sent photo and you will see the difference yourself.</p>
+<h3>What about documents and screenshots?</h3>
+<p>Documents, bills, notes and screenshots need <b>readable text</b>. For these, do not compress too much. Keep the size a little higher, around <b>500KB</b>, so every word stays sharp. If the document is very important, send it as a file instead of a photo, because WhatsApp changes photos more than files.</p>
+<div class="alert"><b>Be careful:</b> Sending the same photo forward again and again makes it worse every time. Always send from the original or from your own compressed copy.</div>
+<h3>Saving data and storage</h3>
+<p>Light photos also save space in your phone gallery and in your friend's phone. Groups full of heavy photos fill storage quickly and make backups slow. Compressing before sending is a small habit that helps everyone in the group, especially people with small phones and limited data packs.</p>
+<div class="tip"><b>Summary:</b> WhatsApp crushes heavy photos and spoils quality. Compress your photo yourself to 200KB to 500KB with ExactKBWala, then send it. It will look clearer, send faster and use less data.</div>
+`;
+</script>
+<script>
+ARTICLES[3]=`
+<h2>How to Compress Images for a Website?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=900" alt="Compress images for a website">
+<p><b>Introduction:</b> A website with heavy images is like a shop with a slow door. Visitors wait, get irritated and leave before seeing anything. Most website owners do not realise that <b>images are usually the heaviest part of a page</b>. The good news is that compressing website images is easy, free and gives instant results. This guide explains how to do it the right way.</p>
+<h3>Why website images must be light</h3>
+<p>When someone opens your page, their phone has to download every image on it. If one banner image is 3MB and there are ten such images, the page becomes 30MB heavy. On normal mobile internet, that page may take half a minute to open. Most visitors will not wait that long. Light images mean a <b>fast page, happy visitors and better results</b> for your website.</p>
+<h3>What size should website images be?</h3>
+<p>As a simple rule, a normal website image should be <b>below 200KB</b>, and small images like icons or thumbnails should be <b>below 50KB</b>. A big banner can be allowed a little more, but even that should stay under <b>300KB</b> if possible. These sizes still look sharp on phones and laptops, because screens do not need print-level detail.</p>
+<div class="fact"><b>Good to know:</b> Google also prefers fast websites. Light images help your page appear higher in search results.</div>
+<h3>Step by step: compress images for your website</h3>
+<p><b>Step 1:</b> Collect the original images you want to upload. <b>Step 2:</b> Crop each image to the shape your website needs, so no extra part is carried. <b>Step 3:</b> Open ExactKBWala and compress each image to your target size, such as <b>100KB or 200KB</b>. <b>Step 4:</b> Give each image a clear English name, like <b>red-shoes.jpg</b>. <b>Step 5:</b> Upload the light images and open your page on a phone to feel the speed difference.</p>
+<h3>Quality tips for website owners</h3>
+<p>Product photos need to look attractive, so do not crush them too much. Keep them near the allowed limit for best clarity. Background images can be compressed more, because nobody looks at them closely. Always check the compressed image once before uploading, especially if it contains text or a face.</p>
+<div class="alert"><b>Be careful:</b> Uploading a 5MB camera photo directly to a website is the most common mistake. The website may shrink how it looks, but the full heavy file still downloads.</div>
+<h3>Old pages also need attention</h3>
+<p>If your website is already running, your old pages probably contain heavy images too. Compressing those old images one by one can make the whole website feel new again. Start with your most visited pages, because improving them helps the most visitors.</p>
+<div class="tip"><b>Summary:</b> Keep website images below 200KB, compress them with ExactKBWala before uploading, and name them clearly. Your pages will open faster, visitors will stay longer and Google will like your website more.</div>
+`;
+
+ARTICLES[4]=`
+<h2>Why Do Big Images Make a Website Slow?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900" alt="Why big images make a website slow">
+<p><b>Introduction:</b> You open a website and stare at a blank screen. Text appears slowly, pictures load one by one, and after ten seconds you close the page. In most cases, the villain behind this slowness is not the internet. It is <b>big, heavy images</b>. This guide explains in simple words why heavy images slow a website down and what you can do about it.</p>
+<h3>How a web page actually loads</h3>
+<p>When you tap a link, your phone asks the website for everything on that page: text, design and images. Text is very light and arrives instantly. Images are heavy and take time. If a page has <b>ten images of 2MB each</b>, your phone must download 20MB before the page feels complete. On a slow connection, that can take a very long time.</p>
+<h3>Why visitors do not wait</h3>
+<p>People are impatient on mobile. If a page does not open in a few seconds, most visitors press back and choose another website. For a shop, that means lost customers. For a blog, that means lost readers. For a service website, that means lost calls. A slow page quietly damages everything, even if your content is excellent.</p>
+<div class="fact"><b>Good to know:</b> On many websites, images make up more than <b>half the total weight</b> of a page. Fixing images fixes most of the speed problem.</div>
+<h3>Big dimensions, big problem</h3>
+<p>Phone photos are not only heavy, they are also huge in size, often <b>4000 pixels wide</b>. But on a website, that same image may be shown only 800 pixels wide. Your visitor downloads the full giant image just to see a small version of it. Compressing and resizing removes this waste, so the phone downloads only what it actually shows.</p>
+<h3>How compression solves the problem</h3>
+<p>Compression reduces image weight from MB to KB while keeping the picture looking clear. A 2MB banner compressed to <b>200KB</b> downloads ten times faster. Multiply that saving across every image on the page, and a slow website becomes a fast one. ExactKBWala lets you choose the exact target size, so every image becomes as light as it safely can.</p>
+<div class="alert"><b>Be careful:</b> Making an image look small on the page does not make its file small. Only compression reduces the real weight.</div>
+<h3>Speed also affects search results</h3>
+<p>Google wants to show fast websites first, because users like them. A slow website slowly falls down in search results, even with good content. Light images are therefore not only about comfort, they are also about <b>being found</b>. Every compressed image helps your page in two ways at once.</p>
+<div class="tip"><b>Summary:</b> Big images force every visitor to download heavy files, so pages open slowly and people leave. Compress images to KB size with ExactKBWala and your website becomes fast, friendly and easier to find.</div>
+`;
+
+ARTICLES[5]=`
+<h2>How to Compress an Image Without Losing Quality?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=900" alt="Compress an image without losing quality">
+<p><b>Introduction:</b> Everyone wants the same magic: a much smaller image that looks <b>exactly the same</b>. Is that really possible? The honest answer is that smart compression can come very close. A photo can become many times lighter while your eyes notice almost no difference. The secret is not a magic button, it is a few simple habits. This guide teaches those habits.</p>
+<h3>Understand what quality loss really is</h3>
+<p>When an image is compressed strongly, fine details start to disappear. Skin looks patchy, edges look rough and text becomes fuzzy. This happens when compression is <b>too aggressive</b> for the size chosen. But when compression is balanced, the removed detail is the kind your eyes were never going to notice on a phone screen. That balance is the whole game.</p>
+<h3>Habit 1: Start with a clear original</h3>
+<p>Quality can only go down, never up. If your original photo is blurry, dark or shaky, compression will make it worse. Always begin with the <b>sharpest, brightest original</b> you have. A clear 4MB photo compresses beautifully to 100KB. A weak photo struggles even at 500KB.</p>
+<div class="tip"><b>Smart tip:</b> Clean your camera lens before taking important photos. A dirty lens is a silent quality killer.</div>
+<h3>Habit 2: Use the full allowed size</h3>
+<p>If a form allows 50KB, compress to close to 50KB, not 15KB. If a website allows 200KB, use close to 200KB. Every extra KB you are allowed is extra quality you can keep. ExactKBWala is built for this, because you choose the <b>exact target size</b> instead of accepting a random result.</p>
+<h3>Habit 3: Compress only once</h3>
+<p>Compressing an already compressed photo damages it again. Students often compress a photo, then compress the result again for another form, and wonder why the face looks broken. Keep your <b>original photo safe</b> and create every small copy directly from it. One clean compression always beats three rough ones.</p>
+<h3>Habit 4: Crop before you compress</h3>
+<p>If half your photo is empty background, compression wastes its strength on that useless area. Crop the photo so the <b>subject fills the frame</b>. Then all the quality goes to the face or product that actually matters. A well-cropped photo looks sharper at the same KB size.</p>
+<div class="alert"><b>Be careful:</b> Screenshots and forwarded WhatsApp photos are already damaged. Compressing them again gives poor results.</div>
+<h3>How to check your result</h3>
+<p>After compressing, open the new image and zoom in a little. Check the eyes in a portrait, the edges in a product photo and the letters in a document. If they look clean at normal viewing size, your compression is successful. Perfection at maximum zoom is not needed for forms, WhatsApp or websites.</p>
+<div class="tip"><b>Summary:</b> Clear original, full allowed size, single compression and smart cropping. Follow these four habits with ExactKBWala and your images will become light while looking almost untouched.</div>
+`;
+
+ARTICLES[6]=`
+<h2>What Happens When You Compress an Image?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900" alt="What happens when you compress an image">
+<p><b>Introduction:</b> You press a button, wait two seconds, and your 4MB photo becomes 50KB. It feels like magic, but something real is happening inside the file. Understanding it will help you compress smarter and avoid ruining important photos. Do not worry, this guide explains it in <b>simple everyday words</b>, without technical confusion.</p>
+<h3>An image is made of tiny dots</h3>
+<p>Every digital photo is made of lakhs of tiny coloured dots called <b>pixels</b>. A phone photo may contain more than ten million such dots. Saving the colour of every single dot takes a lot of space, which is why the file becomes heavy. Compression is basically a clever way of <b>describing those dots in fewer words</b>.</p>
+<h3>Compression finds patterns</h3>
+<p>Look at a photo of the sky. Thousands of dots are almost the same blue. Instead of saving each dot separately, compression saves a short note meaning <b>this whole area is this blue</b>. The same happens with walls, clothes and skin tones. Wherever the photo is smooth and similar, compression saves a lot of space without changing how the photo looks.</p>
+<div class="fact"><b>Good to know:</b> Photos with plain backgrounds compress much smaller than busy photos full of trees, crowds and details.</div>
+<h3>Where quality can be lost</h3>
+<p>When you demand a very small size, compression must throw away some real detail. Fine hair, small text and sharp edges suffer first. That is why a photo crushed to 5KB looks broken. The art of good compression is <b>throwing away only what eyes will not miss</b> at the size the photo will be seen.</p>
+<h3>Size and dimensions are different things</h3>
+<p>Many people confuse two ideas. <b>File size</b> is the weight in KB or MB. <b>Dimensions</b> are the width and height in pixels. Compression mainly reduces weight, and sometimes dimensions are reduced too. A form may ask for both, for example a photo of certain pixels under 50KB. Knowing the difference saves a lot of failed uploads.</p>
+<div class="alert"><b>Be careful:</b> Once detail is thrown away by strong compression, it cannot come back. Always keep your original photo safe.</div>
+<h3>Why exact size control matters</h3>
+<p>Different places demand different sizes: 20KB for one form, 50KB for another, 200KB for a website. A compressor that only gives a random result forces you to try again and again. ExactKBWala lets you <b>choose the target size</b>, so the compression stops at the right balance for your need.</p>
+<div class="tip"><b>Summary:</b> Compression describes your photo in fewer words by finding patterns and removing invisible detail. Done at the right size, the photo becomes light and still looks clear. That is exactly what ExactKBWala does for you.</div>
+`;
+</script>
+<script>
+ARTICLES[7]=`
+<h2>How Much Should You Compress a Photo?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?w=900" alt="How much should you compress a photo">
+<p><b>Introduction:</b> Compress too little and the photo is rejected for being heavy. Compress too much and the face looks broken. Somewhere in the middle is the <b>perfect size</b> for every purpose. This guide gives you simple, practical size advice for forms, WhatsApp, email, websites and documents, so you never have to guess again.</p>
+<h3>The golden rule of compression</h3>
+<p>The golden rule is simple: <b>use the full size you are allowed</b>. If a form allows 50KB, aim close to 50KB. If a website allows 200KB, aim close to 200KB. Going far below the limit only throws away quality for no benefit. Going above the limit gets your photo rejected. The sweet spot is always just under the limit.</p>
+<h3>Recommended sizes for common uses</h3>
+<p>For <b>job and exam forms</b>, photos are usually between <b>20KB and 50KB</b>, and signatures between 10KB and 20KB. For <b>WhatsApp sharing</b>, around <b>300KB</b> looks clear and sends fast. For <b>email attachments</b>, keep each image under <b>500KB</b> so the mail sends smoothly. For <b>website images</b>, stay below <b>200KB</b>. For <b>documents with text</b>, allow a little more, around <b>300KB to 500KB</b>, so every word stays readable.</p>
+<div class="fact"><b>Good to know:</b> These are safe general sizes. Always follow the exact limit written in your form or website instructions.</div>
+<h3>When should you compress strongly?</h3>
+<p>Strong compression makes sense when the image will be seen <b>small</b>, like a tiny profile picture, a thumbnail or a form photo. At small display size, eyes cannot see fine detail anyway, so a light file looks perfectly fine. Strong compression is also useful when internet is very slow and sending speed matters more than perfect sharpness.</p>
+<h3>When should you compress gently?</h3>
+<p>Compress gently when the image contains <b>text, documents, certificates or product details</b> that people must examine closely. A blurry certificate can be rejected. A blurry product photo loses customers. In these cases, keep the size higher and check the result carefully before sending.</p>
+<div class="alert"><b>Be careful:</b> A photo below 10KB almost always looks damaged. Never go that low unless a form strictly demands it.</div>
+<h3>How to decide in ten seconds</h3>
+<p>Ask yourself two questions. First, <b>what is the allowed limit?</b> Second, <b>how closely will people look at this image?</b> If there is a limit, compress just under it. If there is no limit, use the recommended sizes above. With ExactKBWala you simply type the target size, so the decision becomes one easy step.</p>
+<div class="tip"><b>Summary:</b> Compress just under the allowed limit, strongly for small display and gently for documents. Use ExactKBWala to hit the exact size, and your photos will always be light enough and clear enough.</div>
+`;
+
+ARTICLES[8]=`
+<h2>How to Make an Image Lighter for Email?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=900" alt="Make an image lighter for email">
+<p><b>Introduction:</b> You attach a few photos to an email, press send, and nothing happens. Or worse, the email comes back with a failure message. The usual reason is simple: <b>your images are too heavy</b>. Email was built for letters, not for giant camera photos. This guide shows how to make images light enough for email while keeping them clear.</p>
+<h3>Why email rejects heavy images</h3>
+<p>Every email service keeps a size limit for attachments, commonly around <b>20MB to 25MB</b> for the full email. That sounds large, but five phone photos of 5MB each already cross it. Even below the limit, heavy emails send slowly, open slowly and fill the receiver's storage. Many offices also block very heavy emails for safety.</p>
+<h3>How light should email images be?</h3>
+<p>For normal viewing on a phone or laptop, an image of <b>200KB to 500KB</b> looks perfectly clear in an email. Ten such images together are still only about 5MB, which sends comfortably. Documents and scanned pages should stay near the higher side so that text remains readable when the receiver zooms in.</p>
+<div class="tip"><b>Smart tip:</b> Before attaching, ask yourself whether the receiver needs print quality or just needs to see the picture. Most of the time, seeing is enough.</div>
+<h3>Step by step: prepare images for email</h3>
+<p><b>Step 1:</b> Select the photos you want to send. <b>Step 2:</b> Open ExactKBWala and compress each photo to around <b>300KB</b>. <b>Step 3:</b> Give the files clear names, like <b>shop-photo-1.jpg</b>, so the receiver understands them. <b>Step 4:</b> Attach the light images to your email. <b>Step 5:</b> Send, and notice how much faster it goes compared to heavy originals.</p>
+<h3>Sending many images together</h3>
+<p>If you must send many images, compressing becomes even more important. Twenty heavy photos will fail, but twenty light photos will pass easily. Another good habit is to send only the <b>best and necessary</b> images instead of everything in your gallery. The receiver will thank you for a clean, light email.</p>
+<div class="alert"><b>Be careful:</b> Compressing inside the email app is not always possible, and some apps reduce quality badly. Compressing yourself first gives you full control.</div>
+<h3>Professional impression matters</h3>
+<p>When you email a company, a teacher or a customer, a light and tidy email creates a good impression. Heavy, failing emails look careless. Clear images with proper names show that you respect the receiver's time and storage. Small habits like this quietly build trust.</p>
+<div class="tip"><b>Summary:</b> Compress email images to 200KB to 500KB with ExactKBWala, name them clearly and attach. Your emails will send fast, open fast and never bounce back because of heavy photos.</div>
+`;
+
+ARTICLES[9]=`
+<h2>How to Compress a Screenshot?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=900" alt="How to compress a screenshot">
+<p><b>Introduction:</b> Screenshots are part of daily life now: payment proofs, chat records, error messages, notes and results. But screenshots from modern phones can be surprisingly heavy, sometimes <b>2MB or more</b>. When a form or website asks for a small file, your screenshot gets rejected. This guide explains how to compress a screenshot while keeping every word readable.</p>
+<h3>Why are screenshots heavy?</h3>
+<p>Your phone screen is very sharp, with millions of pixels. A screenshot saves all of them, including colourful wallpapers, photos and app designs. That is why a simple screenshot can weigh as much as a camera photo. The good news is that screenshots contain large flat areas, like white backgrounds, which compress extremely well.</p>
+<h3>The special challenge: text must stay readable</h3>
+<p>Unlike a face photo, a screenshot is useless if its <b>text becomes blurry</b>. Payment amounts, dates, names and messages must remain sharp. So screenshot compression needs a gentle hand. Crushing a screenshot to 20KB will usually destroy the words. A size around <b>100KB to 300KB</b> normally keeps text clean and clear.</p>
+<div class="fact"><b>Good to know:</b> Cropping a screenshot to only the important part is the fastest way to make it lighter and clearer at the same time.</div>
+<h3>Step by step: compress your screenshot</h3>
+<p><b>Step 1:</b> Take the screenshot and crop away everything unnecessary, like the top bar and empty space. <b>Step 2:</b> Open ExactKBWala and choose the cropped screenshot. <b>Step 3:</b> Select a target size, around <b>200KB</b> for normal use. <b>Step 4:</b> Compress and download. <b>Step 5:</b> Open the result and read the smallest text. If it is clear, your screenshot is ready to send or upload.</p>
+<h3>Long screenshots need extra care</h3>
+<p>Some phones take very long scrolling screenshots. These are extra heavy and their text becomes tiny. If possible, split a long screenshot into <b>two smaller parts</b> and compress each part separately. The receiver will read them easily, and each file will stay light.</p>
+<div class="alert"><b>Be careful:</b> Never compress a payment or result screenshot so much that numbers become doubtful. Clarity is proof.</div>
+<h3>Privacy before sharing</h3>
+<p>Screenshots often contain private details like phone numbers, balances and personal chats. Before sending, crop out or hide anything that is not needed. Compressing is a good moment to check this, because you look at the image closely one final time before sharing.</p>
+<div class="tip"><b>Summary:</b> Crop the screenshot, compress it gently to around 200KB with ExactKBWala, and check the text. You will get a light file where every word is still easy to read.</div>
+`;
+
+ARTICLES[10]=`
+<h2>Why Is Your Phone Photo So Heavy?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900" alt="Why is your phone photo so heavy">
+<p><b>Introduction:</b> You click one simple photo and the phone says it is <b>6MB</b>. You wonder what is inside such a small picture that makes it so heavy. Understanding this will explain almost every upload problem you face. This guide opens the inside of a phone photo in simple words and shows why compression is the natural solution.</p>
+<h3>Your camera is more powerful than you think</h3>
+<p>Modern phones carry cameras with <b>50 megapixels or more</b>. That means one photo contains more than fifty million tiny coloured dots. Saving information about all those dots naturally creates a heavy file. This power is meant for big prints and deep zooming, far beyond what a form or a chat message needs.</p>
+<h3>Detail you cannot even see</h3>
+<p>Your phone screen shows only a few million dots at a time. So when you view your 50 megapixel photo on the same phone, most of its detail is <b>hidden from your eyes</b>. The file carries weight that the screen cannot display. Compression simply removes this invisible extra, which is why the photo can become so much lighter without looking different.</p>
+<div class="fact"><b>Good to know:</b> For viewing on a phone, a photo of about 2 megapixels already looks sharp. Your camera captures many times more than that.</div>
+<h3>Colours and busy scenes add weight</h3>
+<p>A photo of a plain wall is light, because most dots are similar. A photo of a garden, a crowd or a market is heavy, because every dot is different. Bright colours, sharp edges and fine patterns all increase file size. That is why two photos from the same phone can have very different weights.</p>
+<h3>Extra information hides inside the file</h3>
+<p>A phone photo also carries hidden notes: the date, time, camera settings and sometimes even the <b>location</b> where the photo was taken. This information adds a little weight and can also reveal private details when you share the original file. A compressed copy is lighter and safer to share.</p>
+<div class="alert"><b>Be careful:</b> Sharing original photos can reveal your location. For public sharing, a compressed copy is the safer choice.</div>
+<h3>Heavy photos fill your phone</h3>
+<p>Hundreds of heavy photos quickly fill phone storage, slow down the gallery and make backups painful. Keeping originals of precious memories is wise, but everyday photos for forms, chats and websites should be light copies. ExactKBWala creates those light copies in seconds, to the exact size you choose.</p>
+<div class="tip"><b>Summary:</b> Your phone photo is heavy because your camera captures far more detail than screens need. Compression removes the invisible extra. Keep the original safe, and share the light ExactKBWala copy everywhere.</div>
+`;
+</script>
+<script>
+ARTICLES[11]=`
+<h2>How to Compress Images for Instagram and Facebook?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=900" alt="Compress images for Instagram and Facebook">
+<p><b>Introduction:</b> You upload a sharp photo to Instagram or Facebook, and after posting it looks <b>soft and dull</b>. This is not your camera's fault. Social media apps compress every heavy photo their own way, often too strongly. If you compress the photo yourself first, in a controlled way, your post stays much clearer. This guide explains how.</p>
+<h3>Why social media reduces your photo</h3>
+<p>Crores of photos are uploaded every day. If every photo stayed at 6MB, the apps would become slow and costly for everyone. So Instagram and Facebook shrink each photo to a size they prefer. When your original is extremely heavy, their shrinking is rough and quality falls visibly, especially in faces, text and fine details.</p>
+<h3>What size works best for social media?</h3>
+<p>For a normal post, an image around <b>300KB to 800KB</b> is a good balance. It is light enough that the app changes it very little, and heavy enough to keep colours and sharpness. Very small images, like 50KB, will look weak on a full phone screen. Very heavy images will be crushed by the app. The middle path wins.</p>
+<div class="tip"><b>Smart tip:</b> Compress to about <b>500KB</b> for important posts, like product photos or profile pictures.</div>
+<h3>Step by step: prepare your post photo</h3>
+<p><b>Step 1:</b> Choose the clear original photo and crop it to the shape you want to post. <b>Step 2:</b> Open ExactKBWala and select the photo. <b>Step 3:</b> Choose a target size around <b>500KB</b>. <b>Step 4:</b> Compress and download. <b>Step 5:</b> Upload this light photo to Instagram or Facebook and compare the clarity with your older posts.</p>
+<h3>Text photos and posters need care</h3>
+<p>Posters, price lists, quotes and announcement images contain text that must stay sharp. For these, compress gently and check the smallest words before posting. If text still looks weak, increase the size a little and try again. A clear poster gets read and shared, a blurry one gets ignored.</p>
+<div class="alert"><b>Be careful:</b> Downloading your own posted photo and reposting it makes quality worse every time. Always post from the original or your compressed copy.</div>
+<h3>Save data while posting</h3>
+<p>Light photos also upload faster and use less mobile data. If you post daily for a shop or page, this saving becomes significant over a month. Faster uploads also mean fewer failed posts on weak internet.</p>
+<div class="tip"><b>Summary:</b> Compress your post photo to around 500KB with ExactKBWala before uploading. Instagram and Facebook will change it very little, so your post stays sharp, colourful and professional.</div>
+`;
+
+ARTICLES[12]=`
+<h2>Lossy vs Lossless Compression: What Is the Difference?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900" alt="Lossy vs lossless compression">
+<p><b>Introduction:</b> When people talk about image compression, two words appear again and again: <b>lossy</b> and <b>lossless</b>. They sound technical, but the idea behind them is very simple. Understanding the difference will help you choose the right compression for forms, websites and important photos. This guide explains both in everyday language.</p>
+<h3>What is lossless compression?</h3>
+<p>Lossless means <b>nothing is lost</b>. The file becomes smaller by packing information cleverly, like folding clothes neatly into a smaller bag. When opened, the image is exactly the original, dot for dot. The benefit is perfect quality. The weakness is that the size reduction is limited, so a 5MB photo may only come down a little.</p>
+<h3>What is lossy compression?</h3>
+<p>Lossy means <b>a little detail is removed</b> to make the file much smaller. The removed detail is chosen carefully, mostly things your eyes will not notice at normal size. This is how a 5MB photo becomes 50KB and still looks clear. JPG photos, the most common type in forms and websites, use this method.</p>
+<div class="fact"><b>Good to know:</b> Almost every photo you see on websites and social media has been through lossy compression, and it still looks good.</div>
+<h3>Which one should you use?</h3>
+<p>For <b>forms, WhatsApp, email and websites</b>, lossy compression is the practical choice, because size limits are strict and small quality loss is invisible. Lossless is better when every dot matters, like professional design work or medical and technical images. For daily life, controlled lossy compression is exactly what you need.</p>
+<h3>The danger is only in excess</h3>
+<p>Lossy compression is not bad by itself. Problems begin when it is pushed too far, like crushing a photo to 5KB, or when it is applied again and again on the same photo. Each round removes a little more detail. That is why you should compress <b>once, from the original, to the exact size needed</b>.</p>
+<div class="alert"><b>Be careful:</b> Detail removed by lossy compression cannot come back. Keep your original photo safe before compressing.</div>
+<h3>Where ExactKBWala fits</h3>
+<p>ExactKBWala uses smart lossy compression with <b>exact size control</b>. You decide the target, such as 50KB or 200KB, and the tool removes only as much detail as that size requires. This balance is why faces stay clear even at small sizes.</p>
+<div class="tip"><b>Summary:</b> Lossless keeps everything but shrinks little. Lossy removes invisible detail and shrinks a lot. For forms, chats and websites, controlled lossy compression with ExactKBWala is the right choice.</div>
+`;
+
+ARTICLES[13]=`
+<h2>How to Check If an Image Is Too Big?</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900" alt="Check if an image is too big">
+<p><b>Introduction:</b> Many upload failures happen because people simply do not know the size of their image. They keep trying, the website keeps refusing, and time is wasted. Checking image size takes only a few seconds once you know where to look. This guide teaches you how to check size on your phone and how to judge whether an image is too big for your purpose.</p>
+<h3>Where to see image size on a phone</h3>
+<p>Open the photo in your gallery and look for a <b>details or information</b> option, often shown as a small i symbol or in the three-dot menu. There you will see the file size, like <b>3.4MB</b> or <b>850KB</b>, along with the dimensions. On a computer, right-click the file and open properties to see the same information.</p>
+<h3>Too big compared to what?</h3>
+<p>An image is only too big <b>compared to a limit</b>. A 500KB photo is too big for a 50KB form, but perfectly fine for WhatsApp. A 2MB photo is fine for saving memories, but too big for a website page. So first read the limit where you are uploading, then compare your image size with it.</p>
+<div class="fact"><b>Good to know:</b> Remember the simple conversion: <b>1MB is about 1000KB</b>. A 2.5MB photo is about 2500KB.</div>
+<h3>Quick judgement guide</h3>
+<p>If your image is in <b>MB</b>, it is almost certainly too big for forms and websites. If it is between <b>500KB and 1MB</b>, it suits WhatsApp and email but not strict forms. If it is between <b>100KB and 300KB</b>, it suits websites and documents. If it is between <b>20KB and 100KB</b>, it suits most forms. Below <b>10KB</b>, quality is probably damaged.</p>
+<h3>Dimensions also matter</h3>
+<p>Some forms check dimensions along with size, asking for a photo of certain width and height in pixels. A photo can be light in KB but still refused for wrong dimensions. When an upload fails despite correct KB size, dimensions are the next thing to check in the instructions.</p>
+<div class="alert"><b>Be careful:</b> The size shown in a chat app may be the reduced copy, not your original. Always check the original file in your gallery.</div>
+<h3>What to do when the image is too big</h3>
+<p>Once you know the current size and the allowed limit, the solution is one step: open ExactKBWala, choose the photo, select the <b>exact target size</b> and download the light copy. Checking first and compressing second turns a frustrating guessing game into a one-minute task.</p>
+<div class="tip"><b>Summary:</b> Check size in gallery details, compare it with the allowed limit, and compress to the exact target with ExactKBWala. Knowing the numbers removes all upload guesswork.</div>
+`;
+
+ARTICLES[14]=`
+<h2>Best Image Size for Fast Loading Pages</h2>
+<img class="heroImg" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900" alt="Best image size for fast loading pages">
+<p><b>Introduction:</b> Every website owner wants pages that open instantly. Images decide most of that speed. But what is the <b>best image size</b> for a fast page? Too heavy and visitors leave, too light and pictures look poor. This guide gives clear size targets for banners, product photos, blog images and thumbnails, so your pages stay both fast and beautiful.</p>
+<h3>The total page weight idea</h3>
+<p>Think of a page as a bag your visitor must download. A good target is to keep the <b>whole page under about 2MB</b> where possible. If a page has ten images, each image gets an average budget of around 150KB. This simple budgeting idea helps you decide sizes without any technical knowledge.</p>
+<h3>Recommended sizes by image type</h3>
+<p>For a <b>big banner</b> at the top, stay under <b>300KB</b>. For <b>blog and article images</b>, stay under <b>200KB</b>. For <b>product photos</b>, around <b>150KB to 250KB</b> keeps details attractive. For <b>thumbnails and small icons</b>, stay under <b>50KB</b>. For <b>background images</b>, compress more strongly, because nobody studies them closely.</p>
+<div class="fact"><b>Good to know:</b> Most visitors browse on mobile data. A page that feels fast on your Wi-Fi may feel slow on their connection.</div>
+<h3>Match dimensions to display size</h3>
+<p>Uploading a 4000 pixel wide photo to show it at 800 pixels wastes download weight. Resize or crop images close to the size they will actually be displayed. Smaller dimensions plus compression together give the lightest result with no visible quality loss.</p>
+<h3>Step by step: prepare fast page images</h3>
+<p><b>Step 1:</b> List the images your page needs. <b>Step 2:</b> Crop each image to its display shape. <b>Step 3:</b> Compress each one with ExactKBWala to its target size from the guide above. <b>Step 4:</b> Name files clearly in English. <b>Step 5:</b> Upload and test the page on a mobile phone with normal data, not only on fast Wi-Fi.</p>
+<div class="alert"><b>Be careful:</b> One single heavy banner can spoil an otherwise light page. Check your biggest image first.</div>
+<h3>Fast pages earn more</h3>
+<p>Fast pages keep visitors longer, sell more products, collect more enquiries and rank better on Google. Image compression is the cheapest speed improvement available, because it costs nothing and needs no developer. Every image you lighten is a small investment in your website's future.</p>
+<div class="tip"><b>Summary:</b> Keep banners under 300KB, normal images under 200KB and thumbnails under 50KB. Compress with ExactKBWala before uploading, and your pages will load fast on every phone.</div>
+`;
+
+function faqHTML(topic){
+const q=[
+["Is this image compressor really free?","Yes, ExactKBWala is completely free to use."],
+["Can I do this on my mobile phone?","Yes, everything works on a mobile browser, no app is needed."],
+["Will my photo quality become bad?","Not if you choose the correct size. Faces and text stay clear."],
+["Is my photo safe?","Yes, your photo stays with you. Always use tools you trust."],
+["What size should I choose?","Choose the exact size written in your form or website instructions."],
+["Why is my image still not uploading?","Check the size, the JPG format and the file name, then try again."],
+["Can I compress a signature also?","Yes, a signature photo compresses in the same way."],
+["Which photo gives the best result?","A clear, recent photo with a plain background."],
+["Can I compress the same photo again?","Yes, but always start from the original photo for best quality."],
+["Where can I learn more?","Open the left menu. All 15 guides are available there."]
+];
+return "<h3>❓ "+topic+" - 10 Frequently Asked Questions</h3>"+q.map(function(x,i){
+return "<details><summary>"+(i+1)+". "+x[0]+"</summary><p>"+x[1]+"</p></details>";
+}).join("");
+}
+
+const articleBox=document.getElementById('article');
+const menuList=document.getElementById('menuList');
+function showHome(){articleBox.innerHTML=HOME+faqHTML("ExactKBWala");window.scrollTo(0,0);}
+
+TITLES.forEach(function(t,i){
+let a=document.createElement('a');
+a.textContent=(i+1)+". "+t;
+a.onclick=function(){
+toggleMenu();
+articleBox.innerHTML=ARTICLES[i]+faqHTML(t);
+window.scrollTo(0,0);
+};
+menuList.appendChild(a);
+});
+
+const PAGES={
+"Home":null,
+"About Us":"<h2>About Us</h2><p><b>ExactKBWala</b> is a free image compressor built for students, job seekers, shop owners and website owners. Our goal is simple: nobody should lose time or money only because a photo is too heavy. This blog explains image compression in simple English so that anyone with a mobile phone can solve size problems alone.</p>",
+"Contact Us":"<h2>Contact Us</h2><p>Have a question, a suggestion or found a mistake in a guide? Email us at <b>exactkbwala@gmail.com</b></p><p>If your question is about a form, please mention the form name so we can give you the correct size advice.</p>",
+"Privacy Policy":"<h2>Privacy Policy</h2><p>Your privacy matters to us. <b>ExactKBWala</b> does not save your photos and does not share your personal information with third parties. Reading this blog does not send us any personal data. If this policy changes in the future, the update will be published on this page.</p>",
+"Terms and Conditions":"<h2>Terms and Conditions</h2><p>Use the information on this page only for <b>legal and honest purposes</b>. The guides here are general help. For any form or recruitment, the final rules are always those written in the official notification. By using this page, you agree to these terms.</p>",
+"Disclaimer":"<h2>Disclaimer</h2><p>The information here is given in simple language to help users. Rules for forms and websites can change over time, so always read the <b>official instructions</b> before uploading. This page is not responsible for problems caused by changed rules.</p>",
+"Sitemap":"<h2>Sitemap</h2><p>All guides are available from the <b>menu button in the top left corner</b>. There are 15 guides covering free compression, MB to KB conversion, WhatsApp, websites, email, screenshots, social media and page speed. Open the menu and choose any guide to read it here.</p>",
+"FAQ":"<h2>Frequently Asked Questions</h2><p>Every guide on this page ends with <b>10 frequently asked questions</b>. Most doubts about size, quality, safety and uploading are answered there. If your question is still not covered, email us from the Contact Us page.</p>"
+};
+
+const linksBox=document.getElementById('links');
+Object.keys(PAGES).forEach(function(k){
+let a=document.createElement('a');
+a.textContent=k;
+a.onclick=function(){
+if(k==="Home"){showHome();return;}
+articleBox.innerHTML=PAGES[k]+faqHTML(k);
+window.scrollTo(0,0);
+};
+linksBox.appendChild(a);
+});
+
+showHome();
+</script>
+</body>
+</html>
