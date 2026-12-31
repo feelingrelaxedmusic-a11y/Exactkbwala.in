@@ -447,27 +447,22 @@ window.scrollTo(0,0);
 menuList.appendChild(a);
 });
 
-const PAGES={
-"Home":null,
-"About Us":"<h2>About Us</h2><p><b>ExactKBWala</b> is a free image compressor built for students, job seekers, shop owners and website owners. Our goal is simple: nobody should lose time or money only because a photo is too heavy. This blog explains image compression in simple English so that anyone with a mobile phone can solve size problems alone.</p>",
-"Contact Us":"<h2>Contact Us</h2><p>Have a question, a suggestion or found a mistake in a guide? Email us at <b>exactkbwala@gmail.com</b></p><p>If your question is about a form, please mention the form name so we can give you the correct size advice.</p>",
-"Privacy Policy":"<h2>Privacy Policy</h2><p>Your privacy matters to us. <b>ExactKBWala</b> does not save your photos and does not share your personal information with third parties. Reading this blog does not send us any personal data. If this policy changes in the future, the update will be published on this page.</p>",
-"Terms and Conditions":"<h2>Terms and Conditions</h2><p>Use the information on this page only for <b>legal and honest purposes</b>. The guides here are general help. For any form or recruitment, the final rules are always those written in the official notification. By using this page, you agree to these terms.</p>",
-"Disclaimer":"<h2>Disclaimer</h2><p>The information here is given in simple language to help users. Rules for forms and websites can change over time, so always read the <b>official instructions</b> before uploading. This page is not responsible for problems caused by changed rules.</p>",
-"Sitemap":"<h2>Sitemap</h2><p>All guides are available from the <b>menu button in the top left corner</b>. There are 15 guides covering free compression, MB to KB conversion, WhatsApp, websites, email, screenshots, social media and page speed. Open the menu and choose any guide to read it here.</p>",
-"FAQ":"<h2>Frequently Asked Questions</h2><p>Every guide on this page ends with <b>10 frequently asked questions</b>. Most doubts about size, quality, safety and uploading are answered there. If your question is still not covered, email us from the Contact Us page.</p>"
-};
-
-const linksBox=document.getElementById('links');
-Object.keys(PAGES).forEach(function(k){
+const LINKS=[
+["Home","https://exactkbwala.in/index.html"],
+["About Us","https://exactkbwala.in/about.html"],
+["Contact Us","https://exactkbwala.in/contact.html"],
+["Privacy Policy","https://exactkbwala.in/privacy-policy.html"],
+["Terms and Conditions","https://exactkbwala.in/terms-and-conditions.html"],
+["Disclaimer","https://exactkbwala.in/disclaimer.html"],
+["Your Queries & Support","https://exactkbwala.in/your-queries-support.html"],
+["Hindi Blog","https://exactkbwala.in/blog-hindi.html"]
+];
+const linkBox=document.getElementById('links');
+LINKS.forEach(function(item){
 let a=document.createElement('a');
-a.textContent=k;
-a.onclick=function(){
-if(k==="Home"){showHome();return;}
-articleBox.innerHTML=PAGES[k]+faqHTML(k);
-window.scrollTo(0,0);
-};
-linksBox.appendChild(a);
+a.textContent=item[0];
+a.href=item[1];
+linkBox.appendChild(a);
 });
 
 showHome();
